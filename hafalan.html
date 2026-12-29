@@ -269,6 +269,37 @@
       padding: 28px 16px !important;
     }
 
+    .aksi-cetak {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-cetak {
+      padding: 7px 14px;
+      border: none;
+      border-radius: 6px;
+      background-color: #14532d;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-cetak:hover {
+      background-color: #0f3f22;
+    }
+
+    .info-cetak {
+      display: none;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 12px;
+    }
+
     @media (min-width: 768px) {
       .logo {
         font-size: 1rem;
@@ -280,6 +311,99 @@
 
       .nav-links a {
         font-size: 0.95rem;
+      }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background-color: #ffffff;
+        color: #111827;
+      }
+
+      .navbar,
+      .subjudul,
+      .kontrol-bulan,
+      .filter-kelas,
+      .kotak-cari,
+      .btn-cetak {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .section {
+        padding: 0;
+      }
+
+      h1 {
+        font-size: 1.4rem;
+        margin-bottom: 4px;
+      }
+
+      .info-cetak {
+        display: block;
+      }
+
+      .kontrol-bar {
+        justify-content: center;
+        margin-bottom: 8px;
+      }
+
+      .label-kelas {
+        display: block;
+        text-align: center;
+        margin-bottom: 10px;
+      }
+
+      .table-wrap {
+        overflow: visible !important;
+        max-height: none !important;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .tabel-hafalan {
+        min-width: 0 !important;
+        width: 100% !important;
+        font-size: 0.8rem;
+      }
+
+      .tabel-hafalan thead {
+        display: table-header-group;
+      }
+
+      .tabel-hafalan thead th {
+        position: static !important;
+      }
+
+      .tabel-hafalan tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .tabel-hafalan th,
+      .tabel-hafalan td {
+        padding: 7px 8px;
+        border: 1px solid #d1d5db;
+      }
+
+      .badge {
+        font-size: 0.72rem;
+        padding: 2px 7px;
       }
     }
   </style>
@@ -299,6 +423,7 @@
   <main class="container section">
     <h1>Laporan Hafalan Santri</h1>
     <p class="subjudul">Pilih bulan dan pengampu untuk melihat arsip setoran santri.</p>
+    <p class="info-cetak" id="info-cetak"></p>
 
     <div class="kontrol-bar">
       <div class="kontrol-bulan">
@@ -307,7 +432,10 @@
           <option value="">Memuat...</option>
         </select>
       </div>
-      <div class="ringkasan" id="ringkasan-jumlah">Memuat data...</div>
+      <div class="aksi-cetak">
+        <div class="ringkasan" id="ringkasan-jumlah">Memuat data...</div>
+        <button type="button" id="btn-cetak" class="btn-cetak">Cetak / PDF</button>
+      </div>
     </div>
 
     <div class="filter-kelas" id="filter-kelas">
@@ -438,6 +566,7 @@
       const labelKelas = document.getElementById("label-kelas");
 
       labelKelas.textContent = INFO_KELAS[kelasAktif] || "Semua Kelas";
+      document.getElementById("info-cetak").textContent = bulanAktif ? "Bulan: " + formatBulan(bulanAktif) : "";
 
       const hasil = semuaData
         .filter((d) => {
@@ -538,6 +667,10 @@
       document.querySelectorAll(".btn-kelas").forEach((b) => b.classList.remove("aktif"));
       tombol.classList.add("aktif");
       terapkanFilter();
+    });
+
+    document.getElementById("btn-cetak").addEventListener("click", () => {
+      window.print();
     });
 
     muatData();
