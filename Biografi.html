@@ -11,6 +11,10 @@
       padding: 0;
     }
 
+    html, body {
+      overflow-x: clip;
+    }
+
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       line-height: 1.75;
@@ -22,9 +26,10 @@
       width: 100%;
       max-width: 780px;
       margin: 0 auto;
-      padding: 0 18px;
+      padding: 0 16px;
     }
 
+    /* Header sticky 1 baris di HP & Desktop */
     .navbar {
       background-color: #14532d;
       color: #ffffff;
@@ -32,30 +37,36 @@
       position: sticky;
       top: 0;
       z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     }
 
     .nav-wrap {
       display: flex;
+      flex-direction: row;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      gap: 10px;
     }
 
     .logo {
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.9rem;
+      white-space: nowrap;
     }
 
     .nav-links {
       display: flex;
-      gap: 14px;
-      font-size: 0.9rem;
+      align-items: center;
+      gap: 12px;
+      margin-left: auto;
+      white-space: nowrap;
     }
 
     .nav-links a {
       color: #e2f5e9;
       text-decoration: none;
+      font-size: 0.85rem;
       font-weight: 500;
     }
 
@@ -67,7 +78,7 @@
 
     .konten-biografi {
       background-color: #ffffff;
-      margin: 28px auto 40px;
+      margin: 28px auto 36px;
       padding: 28px 22px;
       border-radius: 10px;
       border: 1px solid #e5e7eb;
@@ -92,6 +103,43 @@
       text-align: left;
       font-size: 0.96rem;
     }
+
+    /* Footer */
+    .footer {
+      background-color: #14532d;
+      color: #f3f4f6;
+      text-align: center;
+      padding: 32px 0 24px;
+      margin-top: 20px;
+    }
+
+    .footer h3 {
+      margin-bottom: 8px;
+    }
+
+    .footer p {
+      font-size: 0.95rem;
+    }
+
+    .copyright {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: #d1d5db;
+    }
+
+    @media (min-width: 768px) {
+      .logo {
+        font-size: 1rem;
+      }
+
+      .nav-links {
+        gap: 18px;
+      }
+
+      .nav-links a {
+        font-size: 0.92rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -101,8 +149,8 @@
       <div class="logo">PP. HIDAYATUL QURAN</div>
       <nav class="nav-links">
         <a href="index.html">Beranda</a>
-        <a href="biografi.html" class="active">Biografi</a>
-        <a href="hafalan.html">Hafalan</a>
+        <a href="Biografi.html" class="active">Biografi</a>
+        <a href="hafalan.html">Hasil Setoran</a>
       </nav>
     </div>
   </header>
@@ -113,35 +161,47 @@
       <p class="subjudul">Pondok Pesantren Hidayatul Qur'an Taman Sholaya</p>
 
       <p>
-        Pondok Pesantren Hidayatul Qur'an Taman Sholaya merupakan lembaga pendidikan Islam
-        yang berkomitmen membentuk generasi Qur'ani melalui pendidikan tahfidzul Qur'an dan
-        pengkajian kitab-kitab keislaman (kutubut turats).
+        Pondok Pesantren Hidayatul Qur'an Taman Sholaya merupakan lembaga pendidikan Islam yang
+        berkomitmen membentuk generasi Qur'ani melalui pendidikan tahfidzul Qur'an dan pengkajian
+        kitab-kitab keislaman (kutubut turats). Pendidikan di pondok pesantren ini tidak hanya
+        berorientasi pada kemampuan menghafal Al-Qur'an dan memahami ilmu agama, tetapi juga
+        menanamkan nilai-nilai keislaman dalam kehidupan sehari-hari.
       </p>
+
       <p>
-        Profil Pondok Pesantren Hidayatul Qur'an Taman Sholaya
-
-Pondok Pesantren Hidayatul Qur'an Taman Sholaya merupakan lembaga pendidikan Islam yang berkomitmen membentuk generasi Qur'ani melalui pendidikan tahfidzul Qur'an dan pengkajian kitab-kitab keislaman (kutubut turats). Pendidikan di pondok pesantren ini tidak hanya berorientasi pada kemampuan menghafal Al-Qur'an dan memahami ilmu agama, tetapi juga menanamkan nilai-nilai keislaman dalam kehidupan sehari-hari.
-
-Melalui program pembelajaran yang terarah, para santri dibimbing untuk mencintai, membaca, menghafal, menjaga, memahami, serta mengamalkan Al-Qur'an. Di samping itu, pengkajian kitab-kitab klasik menjadi bagian penting dalam membekali santri dengan pemahaman ilmu agama, membentuk pola pikir yang berlandaskan nilai-nilai Islam, serta memperkuat akidah, ibadah, dan akhlak.
-
-Pendidikan pesantren diarahkan untuk melahirkan generasi yang tidak hanya memiliki hafalan Al-Qur'an dan pengetahuan keagamaan, tetapi juga berkepribadian luhur, mandiri, bertanggung jawab, beradab, serta mampu menerapkan ilmu yang telah diperoleh dalam kehidupan bermasyarakat.
-
-Dengan demikian, keberhasilan pendidikan tidak hanya diukur dari pencapaian hafalan dan penguasaan materi pembelajaran selama berada di pesantren, melainkan juga dari kemampuan santri dalam menjaga hafalannya, mengamalkan ilmunya, serta menunjukkan akhlak mulia ketika kembali dan mengabdi di tengah masyarakat.
-
-Pondok Pesantren Hidayatul Qur'an Taman Sholaya berupaya mencetak generasi Qur'ani yang berilmu, beramal, berakhlakul karimah, dan mampu menjadi pribadi yang bermanfaat bagi agama, masyarakat, bangsa, dan negara.
+        Melalui program pembelajaran yang terarah, para santri dibimbing untuk mencintai, membaca,
+        menghafal, menjaga, memahami, serta mengamalkan Al-Qur'an. Di samping itu, pengkajian
+        kitab-kitab klasik menjadi bagian penting dalam membekali santri dengan pemahaman ilmu
+        agama, membentuk pola pikir yang berlandaskan nilai-nilai Islam, serta memperkuat akidah,
+        ibadah, dan akhlak.
       </p>
-      <!-- Tempel sisa paragraf biografi lainnya di sini, masing-masing di dalam <p>...</p> -->
+
+      <p>
+        Pendidikan pesantren diarahkan untuk melahirkan generasi yang tidak hanya memiliki hafalan
+        Al-Qur'an dan pengetahuan keagamaan, tetapi juga berkepribadian luhur, mandiri, bertanggung
+        jawab, beradab, serta mampu menerapkan ilmu yang telah diperoleh dalam kehidupan
+        bermasyarakat.
+      </p>
+
+      <p>
+        Dengan demikian, keberhasilan pendidikan tidak hanya diukur dari pencapaian hafalan dan
+        penguasaan materi pembelajaran selama berada di pesantren, melainkan juga dari kemampuan
+        santri dalam menjaga hafalannya, mengamalkan ilmunya, serta menunjukkan akhlak mulia ketika
+        kembali dan mengabdi di tengah masyarakat.
+      </p>
+
+      <p>
+        Pondok Pesantren Hidayatul Qur'an Taman Sholaya berupaya mencetak generasi Qur'ani yang
+        berilmu, beramal, berakhlakul karimah, dan mampu menjadi pribadi yang bermanfaat bagi agama,
+        masyarakat, bangsa, dan negara.
+      </p>
     </article>
   </main>
 
-</body>
-</html>
-
-  <!-- Bagian Bawah / Kontak -->
   <footer id="kontak" class="footer">
     <div class="container">
       <h3>Hubungi Kami</h3>
-      <p>Jl. Ploso - gedeg, Kecamatan Gedeg, Kota Mojokerto</p>
+      <p>Jl. Gedeg - Ploso, Ngareskidul, Kecamatan Gedeg, Kabupaten Mojokerto</p>
       <p>WhatsApp: 0812-3456-7890</p>
       <p class="copyright">&copy; 2026 Pondok Pesantren Hidayatul Qur'an</p>
     </div>
