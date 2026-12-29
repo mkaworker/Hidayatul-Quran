@@ -11,6 +11,10 @@
       padding: 0;
     }
 
+    html, body {
+      overflow-x: clip;
+    }
+
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       line-height: 1.5;
@@ -25,7 +29,7 @@
       padding: 0 16px;
     }
 
-    /* Header sticky */
+    /* Header sticky 1 baris di HP & Desktop */
     .navbar {
       background-color: #14532d;
       color: #ffffff;
@@ -38,27 +42,32 @@
 
     .nav-wrap {
       display: flex;
+      flex-direction: row;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      gap: 10px;
     }
 
     .logo {
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.9rem;
       letter-spacing: 0.2px;
+      white-space: nowrap;
     }
 
     .nav-links {
       display: flex;
+      align-items: center;
       gap: 14px;
-      font-size: 0.9rem;
+      margin-left: auto;
+      white-space: nowrap;
     }
 
     .nav-links a {
       color: #e2f5e9;
       text-decoration: none;
+      font-size: 0.88rem;
       font-weight: 500;
     }
 
@@ -86,7 +95,6 @@
       font-size: 0.92rem;
     }
 
-    /* Baris pilihan bulan & ringkasan jumlah */
     .kontrol-bar {
       display: flex;
       flex-wrap: wrap;
@@ -124,7 +132,6 @@
       padding: 6px 12px;
     }
 
-    /* Tombol filter pengampu */
     .filter-kelas {
       display: flex;
       flex-wrap: wrap;
@@ -153,7 +160,6 @@
       color: #ffffff;
     }
 
-    /* Keterangan kelas & nama lengkap pengampu */
     .label-kelas {
       display: inline-block;
       margin-bottom: 12px;
@@ -166,7 +172,21 @@
       font-weight: 600;
     }
 
-    /* Pembungkus tabel agar bisa digulir & header menempel */
+    .kotak-cari {
+      width: 100%;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      background-color: #ffffff;
+    }
+
+    .kotak-cari:focus {
+      outline: none;
+      border-color: #14532d;
+    }
+
     .table-wrap {
       overflow: auto;
       max-height: 68vh;
@@ -206,7 +226,6 @@
       background-color: #f9fafb;
     }
 
-    /* Lebar kolom terkunci (total 100%) */
     .tabel-hafalan th:nth-child(1) { width: 6%; }  /* No. */
     .tabel-hafalan th:nth-child(2) { width: 25%; } /* Nama */
     .tabel-hafalan th:nth-child(3) { width: 15%; } /* Alamat */
@@ -214,7 +233,12 @@
     .tabel-hafalan th:nth-child(5) { width: 16%; } /* Juz Terakhir */
     .tabel-hafalan th:nth-child(6) { width: 17%; } /* Keterangan */
 
-    /* Status keterangan */
+    /* Rata tengah untuk kolom Keterangan (judul, tanda -, dan lencana) */
+    .tabel-hafalan th:nth-child(6),
+    .tabel-hafalan td:nth-child(6) {
+      text-align: center;
+    }
+
     .badge {
       display: inline-block;
       padding: 3px 10px;
@@ -239,26 +263,20 @@
       color: #4b5563;
       padding: 28px 16px !important;
     }
-    .kotak-cari {
-  width: 100%;
-  padding: 9px 12px;
-  margin-bottom: 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  font-size: 0.92rem;
-  background-color: #ffffff;
-}
 
-.kotak-cari:focus {
-  outline: none;
-  border-color: #14532d;
-}
-.tabel-hafalan th:nth-child(6),
-.tabel-hafalan td:nth-child(6) {
-  text-align: center;
-}
+    @media (min-width: 768px) {
+      .logo {
+        font-size: 1rem;
+      }
 
+      .nav-links {
+        gap: 20px;
+      }
 
+      .nav-links a {
+        font-size: 0.95rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -268,7 +286,7 @@
       <div class="logo">PP. HIDAYATUL QURAN</div>
       <nav class="nav-links">
         <a href="index.html">Beranda</a>
-        <a href="hafalan.html" class="active">Hafalan</a>
+        <a href="hafalan.html" class="active">Hasil Setoran</a>
       </nav>
     </div>
   </header>
@@ -298,7 +316,7 @@
     </div>
 
     <div class="label-kelas" id="label-kelas">Semua Kelas (Murajaah, Ziyadah, Binnadzor)</div>
-     <input type="search" id="cari-nama" class="kotak-cari" placeholder="Cari nama santri atau alamat...">
+    <input type="search" id="cari-nama" class="kotak-cari" placeholder="Cari nama santri atau alamat...">
 
     <div class="table-wrap">
       <table class="tabel-hafalan">
@@ -322,7 +340,6 @@
   </main>
 
   <script>
-    // Ganti teks di bawah ini dengan link CSV publik dari Google Sheets (File -> Bagikan -> Publikasikan ke web -> .csv)
     const URL_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSp8oqqPwRokJswOj4n9Ga3vTwUGSPORpiYodHK0ycmHcMy1-BGKM5acYxdg1i3wvi0dDvWylfRzzFP/pub?output=csv";
 
     const NAMA_BULAN = [
@@ -404,7 +421,7 @@
       });
     }
 
-        function terapkanFilter() {
+    function terapkanFilter() {
       const tbody = document.getElementById("isi-hafalan");
       const bulanAktif = document.getElementById("pilih-bulan").value;
       const kataCari = document.getElementById("cari-nama").value.trim().toLowerCase();
@@ -467,13 +484,6 @@
       const ringkasan = document.getElementById("ringkasan-jumlah");
       const select = document.getElementById("pilih-bulan");
 
-      if (!URL_CSV || URL_CSV === "TEMPEL_LINK_CSV_DISINI") {
-        select.innerHTML = '<option value="">Belum terhubung</option>';
-        ringkasan.textContent = "Menunggu link CSV Google Sheets";
-        tbody.innerHTML = '<tr><td colspan="6" class="pesan-tabel">Link CSV Google Sheets belum diisi. Buka file hafalan.html dan ganti <strong>TEMPEL_LINK_CSV_DISINI</strong> dengan link CSV publik dari Google Sheets.</td></tr>';
-        return;
-      }
-
       try {
         const respon = await fetch(URL_CSV);
         if (!respon.ok) throw new Error("Gagal mengambil data CSV");
@@ -499,12 +509,12 @@
       } catch (error) {
         select.innerHTML = '<option value="">Gagal memuat</option>';
         ringkasan.textContent = "Gagal terhubung";
-        tbody.innerHTML = '<tr><td colspan="6" class="pesan-tabel">Gagal memuat data. Cek link CSV Google Sheets dan pastikan halaman dibuka lewat GitHub Pages / hosting (bukan dari Files HP).</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="pesan-tabel">Gagal memuat data. Cek link CSV Google Sheets dan pastikan halaman dibuka lewat GitHub Pages / hosting.</td></tr>';
       }
     }
 
     document.getElementById("pilih-bulan").addEventListener("change", terapkanFilter);
-document.getElementById("cari-nama").addEventListener("input", terapkanFilter);
+    document.getElementById("cari-nama").addEventListener("input", terapkanFilter);
 
     document.getElementById("filter-kelas").addEventListener("click", (e) => {
       const tombol = e.target.closest(".btn-kelas");
