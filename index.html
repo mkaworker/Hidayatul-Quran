@@ -26,32 +26,6 @@
       margin: 0 auto;
       padding: 0 20px;
     }
-/* Memastikan jarak antar kartu rapi */
-.grid-program {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 14px;
-}
-
-/* Merapikan header khusus layar HP */
-@media (max-width: 640px) {
-  .navbar {
-    padding: 10px 0;
-  }
-
-  .nav-wrap {
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .nav-links {
-    width: 100%;
-    justify-content: center;
-    gap: 16px;
-    font-size: 0.9rem;
-  }
-}
 
     /* Navigasi */
     .navbar {
@@ -80,10 +54,10 @@
 
 /* Tambahkan aturan baru untuk ukuran gambar logo */
 .logo-img {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
-  border-radius: 50%; /* hapus baris ini jika logomu kotak/perisai */
+  border-radius: 10%; /* hapus baris ini jika logomu kotak/perisai */
 }
 
 /* Agar judul #tentang, #program, #kontak tidak tertutup header saat diklik */
@@ -164,10 +138,6 @@
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
     }
-    .judul-link {
-     color: inherit;
-     text-decoration: underline;
-    }
 
     .card {
       background-color: #ffffff;
@@ -215,8 +185,7 @@
   <!-- Bagian Atas / Navigasi -->
   <header class="navbar">
     <div class="container nav-wrap"><div class="logo">
-  <img src="logo.png" alt="Logo PP. Hidayatul Quran" style="width:36px; height:36px; object-fit:contain; flex-shrink:0;">
-		
+  <img src="logo.png" alt="Logo PP. Hidayatul Quran" class="logo-png">
   <span>PP. HIDAYATUL QURAN</span>
 </div>
       <nav class="nav-links">
@@ -255,8 +224,18 @@
           <p>Pendalaman fikih, akidah, dan akhlak dengan metode sorogan dan bandongan.</p>
         </div>
         <div class="card">
-          <h3>Bahasa Arab & Inggris</h3>
-          <p>Pembiasaan percakapan harian untuk mendukung pemahaman literatur Islam dan wawasan global.</p>
+          <h3>Biografi Pesantren</h3>
+          <p>Profil Pondok Pesantren Hidayatul Qur'an Taman Sholaya
+
+Pondok Pesantren Hidayatul Qur'an Taman Sholaya merupakan lembaga pendidikan Islam yang berkomitmen membentuk generasi Qur'ani melalui pendidikan tahfidzul Qur'an dan pengkajian kitab-kitab keislaman (kutubut turats). Pendidikan di pondok pesantren ini tidak hanya berorientasi pada kemampuan menghafal Al-Qur'an dan memahami ilmu agama, tetapi juga menanamkan nilai-nilai keislaman dalam kehidupan sehari-hari.
+
+Melalui program pembelajaran yang terarah, para santri dibimbing untuk mencintai, membaca, menghafal, menjaga, memahami, serta mengamalkan Al-Qur'an. Di samping itu, pengkajian kitab-kitab klasik menjadi bagian penting dalam membekali santri dengan pemahaman ilmu agama, membentuk pola pikir yang berlandaskan nilai-nilai Islam, serta memperkuat akidah, ibadah, dan akhlak.
+
+Pendidikan pesantren diarahkan untuk melahirkan generasi yang tidak hanya memiliki hafalan Al-Qur'an dan pengetahuan keagamaan, tetapi juga berkepribadian luhur, mandiri, bertanggung jawab, beradab, serta mampu menerapkan ilmu yang telah diperoleh dalam kehidupan bermasyarakat.
+
+Dengan demikian, keberhasilan pendidikan tidak hanya diukur dari pencapaian hafalan dan penguasaan materi pembelajaran selama berada di pesantren, melainkan juga dari kemampuan santri dalam menjaga hafalannya, mengamalkan ilmunya, serta menunjukkan akhlak mulia ketika kembali dan mengabdi di tengah masyarakat.
+
+Pondok Pesantren Hidayatul Qur'an Taman Sholaya berupaya mencetak generasi Qur'ani yang berilmu, beramal, berakhlakul karimah, dan mampu menjadi pribadi yang bermanfaat bagi agama, masyarakat, bangsa, dan negara.</p>
           </div>
        <div class="card">
           <h3>Pendadaran</h3>
@@ -270,7 +249,7 @@
   <footer id="kontak" class="footer">
     <div class="container">
       <h3>Hubungi Kami</h3>
-      <p>Jl. Gedeg - Ploso, Ngareskidul, Kecamatan Gedeg, Kabupaten Mojokerto</p>
+      <p>Jl. Ploso - gedeg, Kecamatan Gedeg, Kota Mojokerto</p>
       <p>WhatsApp: 0812-3456-7890</p>
       <p class="copyright">&copy; 2026 Pondok Pesantren Hidayatul Qur'an</p>
     </div>
