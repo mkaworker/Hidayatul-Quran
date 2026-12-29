@@ -364,17 +364,16 @@
       }
 
       body {
-      display: block !important;
-      min-height: 0 !important;
-      height: auto !important;
-      background-color: #ffffff;
-      color: #111827;
+        display: flex !important;
+        flex-direction: column !important;
+        min-height: 270mm !important; /* tinggi A4 (297mm) dikurangi margin atas-bawah 24mm */
+        background-color: #ffffff;
+        color: #111827;
       }
 
       main {
-      flex: none !important;
+        flex: 1 0 auto !important;
       }
-
 
       .navbar,
       .subjudul,
@@ -458,12 +457,12 @@
       }
 
       .footer {
-        margin-top: 18px;
+        position: static !important;
+        margin-top: auto !important;
         padding: 16px 0 12px;
         break-inside: avoid;
         page-break-inside: avoid;
       }
-
 
       .footer h3 {
         font-size: 0.95rem;
@@ -550,7 +549,7 @@
     <div class="container">
       <h3>Hubungi Kami</h3>
       <p>Jl.Raya Gedeg - Ploso, Ngareskidul, Kecamatan Gedeg, Kabupaten Mojokerto</p>
-      <p>WhatsApp: 0858-5468-5708</p>
+      <p>email: hidaqitamansholaya@gmail.com</p>
       <p class="copyright">&copy; 2026 Pondok Pesantren Hidayatul Qur'an</p>
     </div>
   </footer>
