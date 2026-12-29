@@ -204,6 +204,40 @@
         font-size: 2.4rem;
       }
     }
+/* Mencegah halaman meluber ke kanan di layar HP */
+html, body {
+  overflow-x: clip;
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    padding: 10px 0;
+  }
+
+  .nav-wrap {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 8px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap; /* paksa PP. HIDAYATUL QURAN tetap 1 baris */
+  }
+
+  .nav-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    width: 100%;
+    font-size: 0.9rem;
+  }
+}
+
   </style>
 </head>
 <body>
