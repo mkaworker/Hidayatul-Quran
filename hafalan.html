@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Hafalan - PP. Hidayatul Qur'an</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      color: #1f2937;
+      background-color: #f3f6f4;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header sticky */
+    .navbar {
+      background-color: #14532d;
+      color: #ffffff;
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: #e2f5e9;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a.active {
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .section {
+      padding: 28px 0 40px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      color: #14532d;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .subjudul {
+      text-align: center;
+      color: #4b5563;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+    }
+
+    /* Baris pilihan bulan & ringkasan jumlah */
+    .kontrol-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .kontrol-bulan {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: #1f2937;
+    }
+
+    .kontrol-bulan select {
+      padding: 7px 12px;
+      border: 1px solid #14532d;
+      border-radius: 6px;
+      background-color: #ffffff;
+      color: #14532d;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ringkasan {
+      font-size: 0.86rem;
+      color: #374151;
+      background-color: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 6px 12px;
+    }
+
+    /* Tombol filter pengampu */
+    .filter-kelas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-kelas {
+      padding: 7px 14px;
+      border: 1px solid #14532d;
+      background-color: #ffffff;
+      color: #14532d;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-kelas:hover {
+      background-color: #ecfdf5;
+    }
+
+    .btn-kelas.aktif {
+      background-color: #14532d;
+      color: #ffffff;
+    }
+
+    /* Keterangan kelas & nama lengkap pengampu */
+    .label-kelas {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #14532d;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    /* Pembungkus tabel agar bisa digulir & header menempel */
+    .table-wrap {
+      overflow: auto;
+      max-height: 68vh;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      background-color: #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .tabel-hafalan {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 0.9rem;
+    }
+
+    .tabel-hafalan thead th {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: #14532d;
+      color: #ffffff;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .tabel-hafalan th,
+    .tabel-hafalan td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: middle;
+    }
+
+    .tabel-hafalan tbody tr:hover {
+      background-color: #f9fafb;
+    }
+
+    /* Lebar kolom terkunci (total 100%) */
+    .tabel-hafalan th:nth-child(1) { width: 6%; }  /* No. */
+    .tabel-hafalan th:nth-child(2) { width: 25%; } /* Nama */
+    .tabel-hafalan th:nth-child(3) { width: 15%; } /* Alamat */
+    .tabel-hafalan th:nth-child(4) { width: 21%; } /* Tambahan */
+    .tabel-hafalan th:nth-child(5) { width: 16%; } /* Juz Terakhir */
+    .tabel-hafalan th:nth-child(6) { width: 17%; } /* Keterangan */
+
+    /* Status keterangan */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-merah {
+      background-color: #ef4444;
+      color: #ffffff;
+    }
+
+    .ket-kosong {
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    .pesan-tabel {
+      text-align: center !important;
+      color: #4b5563;
+      padding: 28px 16px !important;
+    }
+    .kotak-cari {
+  width: 100%;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  background-color: #ffffff;
+}
+
+.kotak-cari:focus {
+  outline: none;
+  border-color: #14532d;
+}
+
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <div class="logo">PP. HIDAYATUL QURAN</div>
+      <nav class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="hafalan.html" class="active">Hafalan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <h1>Laporan Hafalan Santri</h1>
+    <p class="subjudul">Pilih bulan dan pengampu untuk melihat arsip setoran santri.</p>
+
+    <div class="kontrol-bar">
+      <div class="kontrol-bulan">
+        <label for="pilih-bulan"><strong>Bulan:</strong></label>
+        <select id="pilih-bulan">
+          <option value="">Memuat...</option>
+        </select>
+      </div>
+      <div class="ringkasan" id="ringkasan-jumlah">Memuat data...</div>
+    </div>
+
+    <div class="filter-kelas" id="filter-kelas">
+      <button type="button" class="btn-kelas aktif" data-kelas="semua">Semua</button>
+      <button type="button" class="btn-kelas" data-kelas="ibu-nyai">Ibu Nyai</button>
+      <button type="button" class="btn-kelas" data-kelas="khusnul">Khusnul</button>
+      <button type="button" class="btn-kelas" data-kelas="zaki">Zaki</button>
+      <button type="button" class="btn-kelas" data-kelas="umar">Umar</button>
+      <button type="button" class="btn-kelas" data-kelas="udin">Udin</button>
+      <button type="button" class="btn-kelas" data-kelas="qulub">Qulub</button>
+    </div>
+
+    <div class="label-kelas" id="label-kelas">Semua Kelas (Murajaah, Ziyadah, Binnadzor)</div>
+     <input type="search" id="cari-nama" class="kotak-cari" placeholder="Cari nama santri atau alamat...">
+
+    <div class="table-wrap">
+      <table class="tabel-hafalan">
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Nama</th>
+            <th>Alamat</th>
+            <th>Tambahan</th>
+            <th>Juz Terakhir</th>
+            <th>Keterangan</th>
+          </tr>
+        </thead>
+        <tbody id="isi-hafalan">
+          <tr>
+            <td colspan="6" class="pesan-tabel">Memuat data hafalan...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    // Ganti teks di bawah ini dengan link CSV publik dari Google Sheets (File -> Bagikan -> Publikasikan ke web -> .csv)
+    const URL_CSV = https://docs.google.com/spreadsheets/d/e/2PACX-1vSp8oqqPwRokJswOj4n9Ga3vTwUGSPORpiYodHK0ycmHcMy1-BGKM5acYxdg1i3wvi0dDvWylfRzzFP/pub?output=csv;
+
+    const NAMA_BULAN = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+
+    const INFO_KELAS = {
+      "semua": "Semua Kelas (Murajaah, Ziyadah, Binnadzor)",
+      "ibu-nyai": "Kelas: Murajaah & Ziyadah · Pengampu: Ibu Nyai Anis Fadhlillah Hidayati",
+      "khusnul": "Kelas: Murajaah · Pengampu: Muhammad Khusnul Abdillah",
+      "zaki": "Kelas: Murajaah · Pengampu: Zaki Tirta Alaska",
+      "umar": "Kelas: Ziyadah · Pengampu: Riziq Umar Tajuddin",
+      "udin": "Kelas: Binnadzor · Pengampu: Muhammad Nazaruddin Al-Hafidz",
+      "qulub": "Kelas: Binnadzor · Pengampu: Muhammad Fathul Qulub"
+    };
+
+    let semuaData = [];
+    let kelasAktif = "semua";
+
+    function pecahCSV(baris) {
+      const hasil = [];
+      let teks = "";
+      let dalamKutip = false;
+
+      for (let i = 0; i < baris.length; i++) {
+        const huruf = baris[i];
+        if (huruf === '"') {
+          if (dalamKutip && baris[i + 1] === '"') {
+            teks += '"';
+            i++;
+          } else {
+            dalamKutip = !dalamKutip;
+          }
+        } else if (huruf === "," && !dalamKutip) {
+          hasil.push(teks.trim());
+          teks = "";
+        } else {
+          teks += huruf;
+        }
+      }
+      hasil.push(teks.trim());
+      return hasil;
+    }
+
+    function normalisasiKelas(teks) {
+      return (teks || "").trim().toLowerCase().replace(/\s+/g, "-");
+    }
+
+    function formatBulan(kode) {
+      const bagian = (kode || "").split("-");
+      if (bagian.length !== 2) return kode;
+      const indeks = parseInt(bagian[1], 10) - 1;
+      return NAMA_BULAN[indeks] ? NAMA_BULAN[indeks] + " " + bagian[0] : kode;
+    }
+
+    function isAktif(ket) {
+      const k = (ket || "").trim();
+      return k === "" || k === "-";
+    }
+
+    function isiDropdownBulan() {
+      const select = document.getElementById("pilih-bulan");
+      const daftarBulan = [...new Set(semuaData.map((d) => d.bulan))].sort().reverse();
+
+      select.innerHTML = "";
+
+      if (daftarBulan.length === 0) {
+        select.innerHTML = '<option value="">Belum ada data</option>';
+        return;
+      }
+
+      daftarBulan.forEach((kode, i) => {
+        const opt = document.createElement("option");
+        opt.value = kode;
+        opt.textContent = formatBulan(kode);
+        if (i === 0) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+        function terapkanFilter() {
+      const tbody = document.getElementById("isi-hafalan");
+      const bulanAktif = document.getElementById("pilih-bulan").value;
+      const kataCari = document.getElementById("cari-nama").value.trim().toLowerCase();
+      const ringkasan = document.getElementById("ringkasan-jumlah");
+      const labelKelas = document.getElementById("label-kelas");
+
+      labelKelas.textContent = INFO_KELAS[kelasAktif] || "Semua Kelas";
+
+      const hasil = semuaData
+        .filter((d) => {
+          const cocokBulan = !bulanAktif || d.bulan === bulanAktif;
+          const cocokKelas = kelasAktif === "semua" || d.pengampu === kelasAktif;
+          const cocokCari = !kataCari ||
+            d.nama.toLowerCase().includes(kataCari) ||
+            d.alamat.toLowerCase().includes(kataCari);
+          return cocokBulan && cocokKelas && cocokCari;
+        })
+        .sort((a, b) => a.nama.localeCompare(b.nama, "id"));
+
+      const aktif = hasil.filter((d) => isAktif(d.keterangan)).length;
+      const jarangSetor = hasil.length - aktif;
+      ringkasan.textContent = "Tampil: " + hasil.length + " santri (" + aktif + " Aktif, " + jarangSetor + " Jarang Setor)";
+
+      tbody.innerHTML = "";
+
+      if (hasil.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="pesan-tabel">Tidak ada data yang cocok.</td></tr>';
+        return;
+      }
+
+      hasil.forEach((d, i) => {
+        const tr = document.createElement("tr");
+
+        [String(i + 1), d.nama, d.alamat, d.tambahan, d.juzTerakhir].forEach((isi) => {
+          const td = document.createElement("td");
+          td.textContent = isi;
+          tr.appendChild(td);
+        });
+
+        const tdKet = document.createElement("td");
+        if (isAktif(d.keterangan)) {
+          const span = document.createElement("span");
+          span.textContent = "-";
+          span.className = "ket-kosong";
+          tdKet.appendChild(span);
+        } else {
+          const badge = document.createElement("span");
+          badge.textContent = d.keterangan.trim();
+          badge.className = "badge badge-merah";
+          tdKet.appendChild(badge);
+        }
+        tr.appendChild(tdKet);
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function muatData() {
+      const tbody = document.getElementById("isi-hafalan");
+      const ringkasan = document.getElementById("ringkasan-jumlah");
+      const select = document.getElementById("pilih-bulan");
+
+      if (!URL_CSV || URL_CSV === "TEMPEL_LINK_CSV_DISINI") {
+        select.innerHTML = '<option value="">Belum terhubung</option>';
+        ringkasan.textContent = "Menunggu link CSV Google Sheets";
+        tbody.innerHTML = '<tr><td colspan="6" class="pesan-tabel">Link CSV Google Sheets belum diisi. Buka file hafalan.html dan ganti <strong>TEMPEL_LINK_CSV_DISINI</strong> dengan link CSV publik dari Google Sheets.</td></tr>';
+        return;
+      }
+
+      try {
+        const respon = await fetch(URL_CSV);
+        if (!respon.ok) throw new Error("Gagal mengambil data CSV");
+
+        const teksCSV = await respon.text();
+        const barisData = teksCSV.trim().split(/\r?\n/).slice(1);
+
+        semuaData = barisData
+          .map((baris) => pecahCSV(baris))
+          .filter((k) => k.length >= 6 && k[0] !== "")
+          .map((k) => ({
+            bulan: k[0],
+            pengampu: normalisasiKelas(k[1]),
+            nama: k[2] || "",
+            alamat: k[3] || "",
+            tambahan: k[4] || "",
+            juzTerakhir: k[5] || "",
+            keterangan: k[6] || ""
+          }));
+
+        isiDropdownBulan();
+        terapkanFilter();
+      } catch (error) {
+        select.innerHTML = '<option value="">Gagal memuat</option>';
+        ringkasan.textContent = "Gagal terhubung";
+        tbody.innerHTML = '<tr><td colspan="6" class="pesan-tabel">Gagal memuat data. Cek link CSV Google Sheets dan pastikan halaman dibuka lewat GitHub Pages / hosting (bukan dari Files HP).</td></tr>';
+      }
+    }
+
+    document.getElementById("pilih-bulan").addEventListener("change", terapkanFilter);
+document.getElementById("cari-nama").addEventListener("input", terapkanFilter);
+
+    document.getElementById("filter-kelas").addEventListener("click", (e) => {
+      const tombol = e.target.closest(".btn-kelas");
+      if (!tombol) return;
+      kelasAktif = tombol.dataset.kelas;
+      document.querySelectorAll(".btn-kelas").forEach((b) => b.classList.remove("aktif"));
+      tombol.classList.add("aktif");
+      terapkanFilter();
+    });
+
+    muatData();
+  </script>
+</body>
+</html>
