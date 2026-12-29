@@ -253,6 +253,11 @@
       color: #ffffff;
     }
 
+    .badge-hijau {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+
     .ket-kosong {
       color: #6b7280;
       font-weight: 600;
@@ -396,9 +401,13 @@
       return NAMA_BULAN[indeks] ? NAMA_BULAN[indeks] + " " + bagian[0] : kode;
     }
 
+    function isZiyadah(ket) {
+      return (ket || "").trim().toLowerCase().includes("ziyadah");
+    }
+
     function isAktif(ket) {
       const k = (ket || "").trim();
-      return k === "" || k === "-";
+      return k === "" || k === "-" || isZiyadah(k);
     }
 
     function isiDropdownBulan() {
@@ -462,14 +471,20 @@
         });
 
         const tdKet = document.createElement("td");
-        if (isAktif(d.keterangan)) {
+        const ketTeks = (d.keterangan || "").trim();
+        if (ketTeks === "" || ketTeks === "-") {
           const span = document.createElement("span");
           span.textContent = "-";
           span.className = "ket-kosong";
           tdKet.appendChild(span);
+        } else if (isZiyadah(ketTeks)) {
+          const badge = document.createElement("span");
+          badge.textContent = ketTeks;
+          badge.className = "badge badge-hijau";
+          tdKet.appendChild(badge);
         } else {
           const badge = document.createElement("span");
-          badge.textContent = d.keterangan.trim();
+          badge.textContent = ketTeks;
           badge.className = "badge badge-merah";
           tdKet.appendChild(badge);
         }
