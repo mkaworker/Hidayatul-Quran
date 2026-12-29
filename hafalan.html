@@ -364,9 +364,17 @@
       }
 
       body {
-        background-color: #ffffff;
-        color: #111827;
+      display: block !important;
+      min-height: 0 !important;
+      height: auto !important;
+      background-color: #ffffff;
+      color: #111827;
       }
+
+      main {
+      flex: none !important;
+      }
+
 
       .navbar,
       .subjudul,
@@ -452,7 +460,10 @@
       .footer {
         margin-top: 18px;
         padding: 16px 0 12px;
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
+
 
       .footer h3 {
         font-size: 0.95rem;
